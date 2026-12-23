@@ -15,6 +15,7 @@
       --card-2: #1c253c;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --purple: #a855f7;
       --warn: #f59e0b;
       --danger: #ef4444;
       --text: #f8fafc;
@@ -30,7 +31,7 @@
       background: var(--bg);
       color: var(--text);
       padding-top: calc(var(--safe-top) + 12px);
-      padding-bottom: calc(var(--safe-bottom) + 84px);
+      padding-bottom: calc(var(--safe-bottom) + 88px);
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -66,6 +67,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .day-pills {
       display: flex;
@@ -116,7 +118,7 @@
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 11px;
+      padding: 8px 12px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
@@ -124,7 +126,22 @@
     }
     .btn-primary { background: var(--accent); color: #0b0f19; border-color: var(--accent); }
     .btn-green { background: var(--accent-2); color: #052e16; border-color: var(--accent-2); }
+    .btn-purple { background: var(--purple); color: #ffffff; border-color: var(--purple); }
     .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+
+    .complete-banner {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      display: none;
+    }
+    .complete-banner.show { display: block; }
+    .complete-title { font-size: 16px; font-weight: 800; color: #4ade80; margin: 0 0 6px 0; }
+    .complete-sub { font-size: 12px; color: #e2e8f0; margin: 0 0 12px 0; }
+
     .exercise-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -152,17 +169,17 @@
       margin-bottom: 6px;
     }
     .set-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    input[type="text"], input[type="number"] {
+    input[type="text"], input[type="number"], select {
       width: 100%;
       background: #0f1626;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 8px;
-      padding: 7px 9px;
+      padding: 8px 10px;
       font-size: 13px;
       outline: none;
     }
-    input:focus { border-color: var(--accent); }
+    input:focus, select:focus { border-color: var(--accent); }
     .check-btn {
       width: 34px;
       height: 34px;
@@ -223,13 +240,13 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(11, 15, 25, 0.94);
+      background: rgba(11, 15, 25, 0.95);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 10px 8px calc(var(--safe-bottom) + 8px);
+      padding: 10px 4px calc(var(--safe-bottom) + 8px);
       z-index: 100;
     }
     .tab-btn {
@@ -240,13 +257,13 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       cursor: pointer;
-      padding: 2px 12px;
+      padding: 2px 6px;
     }
     .tab-btn.active { color: var(--accent); }
-    .tab-icon { font-size: 20px; line-height: 1; }
+    .tab-icon { font-size: 19px; line-height: 1; }
     .view { display: none; }
     .view.active { display: block; }
     .note-box {
@@ -261,20 +278,55 @@
     }
     .rule-item { margin-bottom: 10px; font-size: 13px; line-height: 1.45; color: #e2e8f0; }
     .rule-item strong { color: var(--accent); }
-    .chart-wrap { width: 100%; height: 150px; margin-top: 8px; }
-    .log-list { max-height: 220px; overflow-y: auto; }
+    .chart-wrap { width: 100%; height: 170px; margin-top: 8px; }
+    .log-list { max-height: 260px; overflow-y: auto; }
     .log-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
+      gap: 8px;
     }
     .flex-row { display: flex; gap: 8px; }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: #0f1626;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-num { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast">Saved!</div>
+
   <div class="container">
     <header>
       <div>
@@ -302,8 +354,70 @@
         </div>
       </div>
 
+      <!-- AUTO-SHOWN COMPLETION BANNER -->
+      <div id="completeBanner" class="complete-banner">
+        <div class="complete-title">Workout Complete! 🎉</div>
+        <div class="complete-sub">All sets for today are checked off. Save your lifts to the Strength Graph and share to your iPhone Journal.</div>
+        <button class="btn btn-purple" style="width:100%;padding:12px;font-size:14px;" onclick="completeAndShareWorkout()">
+          📓 Share Today's Workout to Journal
+        </button>
+      </div>
+
       <div id="workoutContainer"></div>
-      <button class="btn btn-danger" style="width:100%;padding:10px;" onclick="resetDayChecks()">Reset Today's Checkmarks</button>
+
+      <div class="card" style="padding:12px;">
+        <button class="btn btn-purple" style="width:100%;padding:12px;font-size:13px;margin-bottom:8px;" onclick="completeAndShareWorkout()">
+          📓 Save & Share Today's Workout to Journal
+        </button>
+        <div class="flex-row">
+          <button class="btn btn-green" style="flex:1;padding:10px;" onclick="saveWorkoutToHistory(true)">💾 Save to Lifts Graph Only</button>
+          <button class="btn btn-danger" style="flex:1;padding:10px;" onclick="resetDayChecks()">↺ Reset Checks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIFTS / STRENGTH PROGRESS VIEW (NEW!) -->
+    <section id="view-lifts" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>Strength & Weight Progress</span>
+          <span style="font-size:11px;color:var(--accent);" id="liftSessionCount">0 sessions</span>
+        </div>
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">Select Exercise to Track:</label>
+        <select id="exerciseSelect" onchange="renderLiftsView()"></select>
+
+        <div class="stat-row" style="margin-top:12px;">
+          <div class="stat-box">
+            <div class="stat-num" id="statBestWeight">--</div>
+            <div class="stat-lbl">Best Weight (kg)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statLastSets">--</div>
+            <div class="stat-lbl">Last Sets Done</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statChange">--</div>
+            <div class="stat-lbl">Weight Gain</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="liftChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Quick Log Lift Manually</span></div>
+        <div class="flex-row" style="margin-bottom:8px;">
+          <input type="number" step="0.5" id="manualLiftWeight" placeholder="Weight (kg)" />
+          <input type="number" id="manualLiftSets" placeholder="Sets (e.g. 4)" />
+          <input type="text" id="manualLiftReps" placeholder="Reps (e.g. 10)" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:9px;" onclick="addManualLiftLog()">+ Add to Graph</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Exercise Set & Weight History</span></div>
+        <div class="log-list" id="liftHistoryList"></div>
+      </div>
     </section>
 
     <!-- NUTRITION VIEW -->
@@ -381,7 +495,7 @@
       </div>
     </section>
 
-    <!-- PROGRESS VIEW -->
+    <!-- BODY WEIGHT PROGRESS VIEW -->
     <section id="view-progress" class="view">
       <div class="card">
         <div class="card-title"><span>Log Morning Weigh-In</span></div>
@@ -395,7 +509,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Weight Trend</span>
+          <span>Body Weight Trend</span>
           <span style="font-size:12px;color:var(--accent);" id="avgWeightLabel">Start: 105.85 kg</span>
         </div>
         <div class="chart-wrap" id="weightChart"></div>
@@ -416,7 +530,7 @@
         <div class="rule-item"><strong>3. V-Taper Priority Muscles:</strong> Focus hard on Dumbbell/Cable Lateral Raises (shoulder width), Wide-Grip Lat Pulldowns & Straight-Arm Pulldowns (lat width), and Incline Presses (upper chest shelf).</div>
         <div class="rule-item"><strong>4. Daily Steps:</strong> Hit 8,000–10,000 steps outside lifting. That burns ~350–450 extra kcal without spiking hunger.</div>
         <div class="rule-item"><strong>5. Night-Shift Sleep:</strong> Guard a dark, cool 7–8 hour sleep window. Poor sleep elevates cortisol and holds water/fat around the midsection.</div>
-        <div class="rule-item"><strong>6. Protein Non-Negotiable:</strong> Hit ~165g protein every day—including Sunday Rest Day—to build lean muscle while losing ~0.6–0.8 kg/week.</div>
+        <div class="rule-item"><strong>6. Protein & Creatine:</strong> Hit ~165g protein + 5g creatine monohydrate every single day—including Sunday Rest Day.</div>
       </div>
     </section>
   </div>
@@ -425,11 +539,14 @@
     <button class="tab-btn active" onclick="switchTab('workout', this)">
       <span class="tab-icon">🏋️</span><span>Workout</span>
     </button>
+    <button class="tab-btn" onclick="switchTab('lifts', this)">
+      <span class="tab-icon">📊</span><span>Lifts</span>
+    </button>
     <button class="tab-btn" onclick="switchTab('nutrition', this)">
       <span class="tab-icon">🥗</span><span>Nutrition</span>
     </button>
     <button class="tab-btn" onclick="switchTab('progress', this)">
-      <span class="tab-icon">📈</span><span>Progress</span>
+      <span class="tab-icon">⚖️</span><span>Weight</span>
     </button>
     <button class="tab-btn" onclick="switchTab('rules', this)">
       <span class="tab-icon">🎯</span><span>V-Taper</span>
@@ -506,11 +623,12 @@
         ]
       },
       {
-        id: 'sun', label: 'Sun • Rest', title: 'Full Rest & Recovery Day',
-        note: 'No lifting today! Focus on light stretching, 7,000–8,000 relaxed steps, 7–8 hours of quality sleep, and hitting your 2,150 kcal / 165g protein target.',
+        id: 'sun', label: 'Sun • Rest', title: 'Full Rest & Posture Recovery Day',
+        note: 'No lifting today! Do your 10-min lower-back posture routine, 7k–8k relaxed steps, and hit 2,150 kcal / 165g protein.',
         exercises: [
-          { name: 'Relaxed Outdoor / Indoor Walk', sets: 1, reps: '7k–8k steps', weight: 'Easy pace', rest: 0 },
-          { name: 'Full-Body Mobility & Stretching', sets: 1, reps: '15 min', weight: 'Shoulders, hips, back', rest: 0 }
+          { name: 'Kneeling Hip Flexor Stretch', sets: 2, reps: '45s/side', weight: 'Tuck pelvis', rest: 0 },
+          { name: 'Glute Bridges + Dead Bugs + RKC Plank', sets: 3, reps: '10–15 / 30s', weight: 'Bodyweight', rest: 0 },
+          { name: 'Relaxed Walk', sets: 1, reps: '7k–8k steps', weight: 'Easy pace', rest: 0 }
         ]
       }
     ];
@@ -526,15 +644,24 @@
     let state = JSON.parse(localStorage.getItem('vtaper_state_v1') || 'null') || {
       selectedDay: 'mon',
       logs: {},
+      liftHistory: {},
       mealsChecked: {},
       extraMeals: [],
       water: 0,
       steps: 0,
       weights: [{ date: new Date().toISOString().slice(0, 10), kg: 105.85, waist: '' }]
     };
+    if (!state.liftHistory) state.liftHistory = {};
 
     function saveState() {
       localStorage.setItem('vtaper_state_v1', JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
     }
 
     function switchTab(tab, btn) {
@@ -543,6 +670,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       if (tab === 'progress') renderProgress();
+      if (tab === 'lifts') renderLiftsView();
     }
 
     // TIMER
@@ -597,6 +725,24 @@
     }
     function getSetKey(dayId, exIdx, setIdx) { return `${dayId}_${exIdx}_${setIdx}`; }
 
+    function checkDayCompletion() {
+      const day = WORKOUTS.find(d => d.id === state.selectedDay);
+      let totalSets = 0, doneSets = 0;
+      day.exercises.forEach((ex, exIdx) => {
+        for (let s = 0; s < ex.sets; s++) {
+          totalSets++;
+          const saved = state.logs[getSetKey(day.id, exIdx, s)];
+          if (saved && saved.done) doneSets++;
+        }
+      });
+      const banner = document.getElementById('completeBanner');
+      if (totalSets > 0 && doneSets === totalSets) {
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+      }
+    }
+
     function renderWorkout() {
       const day = WORKOUTS.find(d => d.id === state.selectedDay);
       const container = document.getElementById('workoutContainer');
@@ -616,14 +762,15 @@
           const saved = state.logs[key] || { w: '', r: '', done: false };
           html += `<div class="set-row">
             <div class="set-label">Set ${s + 1}</div>
-            <input type="text" placeholder="Weight" value="${saved.w}" onchange="updateSet('${key}','w',this.value)" />
-            <input type="text" placeholder="Reps" value="${saved.r}" onchange="updateSet('${key}','r',this.value)" />
+            <input type="text" inputmode="decimal" placeholder="Weight (kg)" value="${saved.w}" onchange="updateSet('${key}','w',this.value)" />
+            <input type="text" inputmode="numeric" placeholder="Reps" value="${saved.r}" onchange="updateSet('${key}','r',this.value)" />
             <button class="check-btn ${saved.done ? 'done' : ''}" onclick="toggleSet('${key}', ${ex.rest})">✓</button>
           </div>`;
         }
         html += `</div>`;
       });
       container.innerHTML = html;
+      checkDayCompletion();
     }
 
     function updateSet(key, field, val) {
@@ -645,6 +792,237 @@
       });
       saveState();
       renderWorkout();
+      showToast('Checkmarks reset');
+    }
+
+    // SAVE TO LIFT HISTORY & SHARE TO IPHONE JOURNAL
+    function parseWeightNum(str) {
+      if (!str) return null;
+      const m = String(str).match(/(\d+(\.\d+)?)/);
+      return m ? parseFloat(m[1]) : null;
+    }
+
+    function saveWorkoutToHistory(notify = false) {
+      const day = WORKOUTS.find(d => d.id === state.selectedDay);
+      const todayISO = new Date().toISOString().slice(0, 10);
+      let loggedCount = 0;
+
+      day.exercises.forEach((ex, exIdx) => {
+        let maxW = 0;
+        let completedSets = 0;
+        let setDetails = [];
+
+        for (let s = 0; s < ex.sets; s++) {
+          const saved = state.logs[getSetKey(day.id, exIdx, s)];
+          if (saved && (saved.done || saved.w || saved.r)) {
+            if (saved.done) completedSets++;
+            const wNum = parseWeightNum(saved.w);
+            if (wNum && wNum > maxW) maxW = wNum;
+            setDetails.push(`${saved.w || '?'}kg x ${saved.r || '?'}`);
+          }
+        }
+
+        if (maxW > 0 || completedSets > 0) {
+          if (!state.liftHistory[ex.name]) state.liftHistory[ex.name] = [];
+          const existingIdx = state.liftHistory[ex.name].findIndex(item => item.date === todayISO);
+          const entry = {
+            date: todayISO,
+            maxWeight: maxW,
+            setsDone: completedSets || setDetails.length,
+            details: setDetails.join(', ')
+          };
+          if (existingIdx >= 0) {
+            state.liftHistory[ex.name][existingIdx] = entry;
+          } else {
+            state.liftHistory[ex.name].push(entry);
+          }
+          loggedCount++;
+        }
+      });
+
+      saveState();
+      if (notify) {
+        showToast(loggedCount > 0 ? `Saved ${loggedCount} exercises to Lifts Graph!` : 'Enter weights or check sets first');
+      }
+      return loggedCount;
+    }
+
+    function buildJournalText() {
+      const day = WORKOUTS.find(d => d.id === state.selectedDay);
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      let lines = [];
+      lines.push(`🏋️ V-Taper Recomp — ${day.title}`);
+      lines.push(`📅 ${dateStr}`);
+      lines.push('');
+
+      day.exercises.forEach((ex, exIdx) => {
+        let exSets = [];
+        for (let s = 0; s < ex.sets; s++) {
+          const saved = state.logs[getSetKey(day.id, exIdx, s)];
+          if (saved && (saved.done || saved.w || saved.r)) {
+            const wTxt = saved.w ? `${saved.w} kg` : 'BW/Target';
+            const rTxt = saved.r ? `${saved.r} reps` : ex.reps;
+            exSets.push(`  • Set ${s + 1}: ${wTxt} × ${rTxt}`);
+          }
+        }
+        if (exSets.length > 0) {
+          lines.push(`${ex.name} (${exSets.length} sets)`);
+          lines.push(...exSets);
+        }
+      });
+
+      if (lines.length <= 3) {
+        lines.push('Completed workout session!');
+      }
+      lines.push('');
+      lines.push('#VTaperRecomp #GymLog');
+      return lines.join('\n');
+    }
+
+    async function completeAndShareWorkout() {
+      saveWorkoutToHistory(false);
+      const text = buildJournalText();
+      const day = WORKOUTS.find(d => d.id === state.selectedDay);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Workout Log — ${day.title}`,
+            text: text
+          });
+          showToast('Saved to Lifts & Shared!');
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            copyFallback(text);
+          }
+        }
+      } else {
+        copyFallback(text);
+      }
+    }
+
+    function copyFallback(text) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Copied! Paste into your iPhone Journal app');
+        });
+      } else {
+        prompt('Copy your workout summary for Journal:', text);
+      }
+    }
+
+    // LIFTS PROGRESS VIEW
+    function populateExerciseSelect() {
+      const sel = document.getElementById('exerciseSelect');
+      const allEx = [];
+      WORKOUTS.forEach(d => {
+        if (d.id === 'sun') return;
+        d.exercises.forEach(ex => {
+          if (!allEx.includes(ex.name)) allEx.push(ex.name);
+        });
+      });
+      sel.innerHTML = allEx.map(name => `<option value="${name}">${name}</option>`).join('');
+    }
+
+    function addManualLiftLog() {
+      const exName = document.getElementById('exerciseSelect').value;
+      const w = parseFloat(document.getElementById('manualLiftWeight').value);
+      const sets = parseInt(document.getElementById('manualLiftSets').value, 10) || 1;
+      const reps = document.getElementById('manualLiftReps').value.trim() || '10';
+      if (isNaN(w) || w <= 0) {
+        showToast('Enter a valid weight in kg');
+        return;
+      }
+      if (!state.liftHistory[exName]) state.liftHistory[exName] = [];
+      const todayISO = new Date().toISOString().slice(0, 10);
+      state.liftHistory[exName].push({
+        date: todayISO,
+        maxWeight: w,
+        setsDone: sets,
+        details: `${sets} sets × ${reps} @ ${w}kg`
+      });
+      document.getElementById('manualLiftWeight').value = '';
+      document.getElementById('manualLiftSets').value = '';
+      document.getElementById('manualLiftReps').value = '';
+      saveState();
+      renderLiftsView();
+      showToast('Added to Lifts Graph!');
+    }
+
+    function deleteLiftEntry(exName, idx) {
+      state.liftHistory[exName].splice(idx, 1);
+      saveState();
+      renderLiftsView();
+    }
+
+    function renderLiftsView() {
+      const exName = document.getElementById('exerciseSelect').value;
+      const list = state.liftHistory[exName] || [];
+      document.getElementById('liftSessionCount').textContent = `${list.length} log${list.length === 1 ? '' : 's'}`;
+
+      const numericLogs = list.filter(item => item.maxWeight > 0);
+      if (numericLogs.length > 0) {
+        const best = Math.max(...numericLogs.map(i => i.maxWeight));
+        const first = numericLogs[0].maxWeight;
+        const latest = numericLogs[numericLogs.length - 1];
+        const diff = latest.maxWeight - first;
+        document.getElementById('statBestWeight').textContent = `${best} kg`;
+        document.getElementById('statLastSets').textContent = `${latest.setsDone} sets`;
+        document.getElementById('statChange').textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(1)} kg`;
+      } else {
+        document.getElementById('statBestWeight').textContent = '--';
+        document.getElementById('statLastSets').textContent = list.length ? `${list[list.length - 1].setsDone} sets` : '--';
+        document.getElementById('statChange').textContent = '--';
+      }
+
+      // Render History List
+      const histEl = document.getElementById('liftHistoryList');
+      if (list.length === 0) {
+        histEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:10px 0;">No logs yet for this exercise. Complete your workout and tap "Save & Share to Journal", or add a log above!</div>`;
+      } else {
+        const rev = [...list].reverse();
+        histEl.innerHTML = rev.map((item, i) => {
+          const realIdx = list.length - 1 - i;
+          return `<div class="log-item">
+            <div>
+              <strong>${item.maxWeight > 0 ? item.maxWeight + ' kg' : 'Completed'}</strong> • ${item.setsDone} sets
+              <div style="font-size:11px;color:var(--muted)">${item.date}${item.details ? ' — ' + item.details : ''}</div>
+            </div>
+            <button class="btn btn-danger" onclick="deleteLiftEntry('${exName.replace(/'/g, "\\'")}', ${realIdx})">✕</button>
+          </div>`;
+        }).join('');
+      }
+
+      // Render SVG Weight Progression Graph
+      const chart = document.getElementById('liftChart');
+      if (numericLogs.length < 2) {
+        chart.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;padding:0 16px;">Log this exercise on 2+ days to see your weight progression graph 📈</div>`;
+        return;
+      }
+      const vals = numericLogs.map(i => i.maxWeight);
+      const min = Math.max(0, Math.min(...vals) - 2.5);
+      const max = Math.max(...vals) + 2.5;
+      const W = 320, H = 155, padL = 32, padR = 16, padT = 18, padB = 24;
+      const coords = numericLogs.map((item, i) => {
+        const x = padL + (i / (numericLogs.length - 1)) * (W - padL - padR);
+        const y = (H - padB) - ((item.maxWeight - min) / (max - min || 1)) * (H - padT - padB);
+        return { x, y, val: item.maxWeight, date: item.date.slice(5) };
+      });
+      const pts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+
+      chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;">
+        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3" />
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(255,255,255,0.12)" />
+        <text x="2" y="${padT + 4}" fill="#94a3b8" font-size="9">${max.toFixed(0)}kg</text>
+        <text x="2" y="${H - padB}" fill="#94a3b8" font-size="9">${min.toFixed(0)}kg</text>
+        <polyline fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+        ${coords.map(c => `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#22c55e" />
+          <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">${c.val}</text>
+          <text x="${c.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#94a3b8" font-size="8">${c.date}</text>
+        `).join('')}
+      </svg>`;
     }
 
     // NUTRITION RENDER
@@ -731,7 +1109,7 @@
       renderNutrition();
     }
 
-    // PROGRESS
+    // BODY WEIGHT PROGRESS
     function logWeight() {
       const kg = parseFloat(document.getElementById('weightInput').value);
       const waist = document.getElementById('waistInput').value.trim();
@@ -741,6 +1119,7 @@
       document.getElementById('waistInput').value = '';
       saveState();
       renderProgress();
+      showToast('Weigh-in saved!');
     }
     function deleteWeight(idx) {
       state.weights.splice(idx, 1);
@@ -762,7 +1141,6 @@
       const avg = recent.reduce((a, b) => a + b.kg, 0) / (recent.length || 1);
       document.getElementById('avgWeightLabel').textContent = `7-Log Avg: ${avg.toFixed(2)} kg`;
 
-      // SVG Chart
       const chart = document.getElementById('weightChart');
       if (state.weights.length < 2) {
         chart.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;">Log 2+ weigh-ins to see your trend line</div>`;
@@ -771,7 +1149,7 @@
       const vals = state.weights.map(w => w.kg);
       const min = Math.min(...vals) - 0.5;
       const max = Math.max(...vals) + 0.5;
-      const W = 320, H = 135, pad = 16;
+      const W = 320, H = 145, pad = 16;
       const pts = vals.map((v, i) => {
         const x = pad + (i / (vals.length - 1)) * (W - pad * 2);
         const y = H - pad - ((v - min) / (max - min || 1)) * (H - pad * 2);
@@ -787,8 +1165,10 @@
     }
 
     // INIT
+    populateExerciseSelect();
     renderDayPills();
     renderWorkout();
+    renderLiftsView();
     renderNutrition();
     renderProgress();
     updateTimerUI();
